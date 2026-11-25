@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">WordPocket</string>
+    <string name="translate_action">Перевести с Google · WordPocket</string>
+</resources>
