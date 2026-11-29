@@ -5,8 +5,8 @@ import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import app.wordpocket.ui.MainScreen
-import app.wordpocket.ui.WordPocketTheme
+import app.wordpocket.app.MainScreen
+import app.wordpocket.core.ui.theme.WordPocketTheme
 
 class MainActivity : ComponentActivity() {
     var readerVolumeHandler: ((KeyEvent) -> Boolean)? = null

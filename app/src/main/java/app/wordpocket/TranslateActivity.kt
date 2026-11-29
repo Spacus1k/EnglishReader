@@ -1,6 +1,7 @@
 package app.wordpocket
 
 import android.content.Intent
+import androidx.compose.ui.res.stringResource
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
@@ -25,10 +26,10 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import app.wordpocket.data.normalizedWord
-import app.wordpocket.ui.TranslateViewModel
-import app.wordpocket.ui.TranslationContent
-import app.wordpocket.ui.WordPocketTheme
+import app.wordpocket.feature.favorites.model.normalizedWord
+import app.wordpocket.feature.translation.ui.TranslateViewModel
+import app.wordpocket.feature.translation.ui.TranslationContent
+import app.wordpocket.core.ui.theme.WordPocketTheme
 
 class TranslateActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -49,14 +50,13 @@ class TranslateActivity : ComponentActivity() {
                     Column(Modifier.heightIn(max = (LocalConfiguration.current.screenHeightDp * 0.8f).dp)
                         .verticalScroll(rememberScrollState()).padding(22.dp),
                         verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                        Text("WordPocket · EN → RU", style = MaterialTheme.typography.labelLarge,
+                        Text(stringResource(R.string.external_translation_title), style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.primary)
                         TranslationContent(state, words.map { normalizedWord(it.item.word) }.toSet(), model::save,
                             onRetry = model::retry,
                             onSettings = { startActivity(Intent(this@TranslateActivity, MainActivity::class.java).putExtra("open_settings", true)) },
-                            onExplain = { model.explain() }, onDownload = model::downloadModel, onOffline = model::translateOffline,
-                            onAllowOnline = model::allowOnline, onCancelOnline = model::cancelOnlineConsent)
-                        TextButton(onClick = { finish() }) { Text("Закрыть") }
+                            onDownload = model::downloadModel, onOffline = model::translateOffline)
+                        TextButton(onClick = { finish() }) { Text(stringResource(R.string.action_close)) }
                     }
                 }
             }

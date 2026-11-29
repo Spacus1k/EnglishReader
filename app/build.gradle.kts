@@ -12,8 +12,8 @@ android {
         applicationId = "app.wordpocket"
         minSdk = 23
         targetSdk = 35
-        versionCode = 15
-        versionName = "0.5.2"
+        versionCode = 21
+        versionName = "0.5.8"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true }
